@@ -38,7 +38,7 @@ export function SiteNav({
   }, [router]);
 
   return (
-    <Card variant="muted" className="rounded-full py-1">
+    <Card variant="muted" className="sticky top-0 z-50 rounded-full py-1">
       <div className="flex items-center justify-between gap-2 px-4 py-1">
         <Image
           src="/P-universe/logo.svg"

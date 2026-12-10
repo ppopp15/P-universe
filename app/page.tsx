@@ -128,9 +128,9 @@ export default function HomePage() {
       ) : (
         filtered.map((chapter) => (
           <Card key={chapter.slug} variant="muted" size="compact" interactive>
-            <CardHeader>
+            <CardHeader className="flex items-center justify-between gap-3">
               <CardTitle className="text-3xl">{chapter.title}</CardTitle>
-              <CardAction>
+              <CardAction className="self-center">
                 <Link
                   href={`/chapters/${chapter.slug}`}
                   className={cn(
