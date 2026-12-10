@@ -6,6 +6,7 @@ import { Check, ChevronDown, ListFilter, Search } from "lucide-react";
 import { BottomSheet } from "@/components/motion/bottom-sheet";
 import {
   Card,
+  CARD_TARGET_CLASS,
   CardAction,
   CardDescription,
   CardHeader,
@@ -126,13 +127,16 @@ export default function HomePage() {
         </Card>
       ) : (
         filtered.map((chapter) => (
-          <Card key={chapter.slug} variant="muted" size="compact">
+          <Card key={chapter.slug} variant="muted" size="compact" interactive>
             <CardHeader>
               <CardTitle>{chapter.title}</CardTitle>
               <CardAction>
                 <Link
                   href={`/chapters/${chapter.slug}`}
-                  className="text-sm font-medium text-primary hover:underline"
+                  className={cn(
+                    CARD_TARGET_CLASS,
+                    "inline-flex items-center justify-center rounded-full border border-border bg-transparent px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-border-strong hover:bg-muted",
+                  )}
                 >
                   {t(lang, "read")}
                 </Link>

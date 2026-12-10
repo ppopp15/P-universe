@@ -33,12 +33,12 @@ export function ChapterReader({ slug }: { slug: string }) {
       ) : (
         <Card variant="muted">
           <CardHeader>
-            <CardTitle>{chapter.title}</CardTitle>
+            <CardTitle className="text-5xl">{chapter.title}</CardTitle>
           </CardHeader>
           <div className="flex flex-col gap-6 px-6 pb-6">
             {chapter.blocks.map((block, i) =>
               block.kind === "h2" ? (
-                <h2 key={i} className="text-lg font-semibold">
+                <h2 key={i} className="text-4xl font-semibold">
                   {block.text}
                 </h2>
               ) : block.kind === "img" ? (
