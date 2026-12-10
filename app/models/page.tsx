@@ -218,7 +218,13 @@ export default function ModelsPage() {
         onValueChange={setTab}
         ariaLabel={t(lang, "models")}
         className="w-full"
-        classNames={{ content: "bg-card text-card-foreground" }}
+        classNames={{
+          content: "bg-card text-card-foreground",
+          // The active tab surface is near-white by default; use the theme
+          // accent so the pill is dark-theme blue and the dark label on it
+          // stays readable.
+          activeTab: "text-accent",
+        }}
       />
     </main>
   );
