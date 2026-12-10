@@ -2,7 +2,7 @@ import type { ChapterBlock } from "@/lib/models";
 
 export const DAY_1_AVA_BLOCKS: ChapterBlock[] = [
   { kind: "h2", text: "ရုံးခန်းထဲက ဖူးပွင့်တဲ့ အချစ်" },
-  { kind: "img", text: "နန်းထက်၊ အနက်ရောင် floral V-neck top၊ matching mini skirt၊ အဖြူရောင် sneaker", image: "/P-universe/chapters/day-1-ava.webp", width: 768, height: 1024 },
+  { kind: "img", text: "နန်းထက်၊ အနက်ရောင် floral V-neck top၊ matching mini skirt၊ အဖြူရောင် sneaker", image: "/P-universe/chapters/day-1-ava-v2.webp", width: 768, height: 1024 },
   { kind: "h2", text: "OT ညရဲ့ အစပြုခြင်း" },
   { kind: "p", text: "ည ၁၁ နာရီကျော်၊ ရုံး။" },
   { kind: "p", text: "ရုံးက တိတ်ဆိတ်နေတယ် — လူအများစု ပြန်သွားပြီ။ မီးတွေ တစ်ချို့ ပိတ်ထားတယ်။ ကျန်နေတာ နှစ်ယောက်ပဲ — ပီတာနဲ့ နန်းထက်။" },
