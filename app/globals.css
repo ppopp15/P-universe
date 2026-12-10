@@ -56,6 +56,21 @@
     --warning: oklch(78% 0.18 75);
 }
 
+@layer base {
+    /* No default scrollbars anywhere: the page and every scroll container
+       still scroll by wheel, touch, keyboard and drag, but the native bar
+       is never painted. */
+    *,
+    *::before,
+    *::after {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    *::-webkit-scrollbar {
+        display: none;
+    }
+}
+
 @theme inline {
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
