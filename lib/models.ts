@@ -3,6 +3,8 @@ export type Lang = "my" | "en";
 import { DAY_1_AVA_BLOCKS } from "./chapters/day-1-ava";
 import { DAY_2_KRIS_BLOCKS } from "./chapters/day-2-kris";
 import { DAY_3_KHIN_BLOCKS } from "./chapters/day-3-khin";
+import { DAY_4_PAUK_BLOCKS } from "./chapters/day-4-pauk";
+import { DAY_5_EITONE_BLOCKS } from "./chapters/day-5-eitone";
 
 export interface Localized {
   my: string;
@@ -130,5 +132,17 @@ export const CHAPTERS: Chapter[] = [
     title: "နေ့ ၃ — လောလ",
     modelId: "khin",
     blocks: DAY_3_KHIN_BLOCKS,
+  },
+  {
+    slug: "day-4-pauk",
+    title: "နေ့ ၄ — ပေါက်ပေါက်",
+    modelId: "pauk",
+    blocks: DAY_4_PAUK_BLOCKS,
+  },
+  {
+    slug: "day-5-eitone",
+    title: "နေ့ ၅ — အိတုံ",
+    modelId: "eitone",
+    blocks: DAY_5_EITONE_BLOCKS,
   },
 ];
