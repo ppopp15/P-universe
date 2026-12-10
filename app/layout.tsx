@@ -4,6 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "P-universe",
   description: "P-universe — published chapters and models",
+  icons: { icon: "/P-universe/logo.svg" },
 };
 
 export default function RootLayout({

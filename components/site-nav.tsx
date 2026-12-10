@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Card } from "@/components/motion/card";
 import {
@@ -31,9 +32,13 @@ export function SiteNav({
   return (
     <Card variant="muted" className="rounded-full">
       <div className="flex items-center justify-between gap-2 px-4 py-2">
-        <span className="shrink-0 text-sm font-semibold tracking-tight">
-          {t(lang, "logo")}
-        </span>
+        <Image
+          src="/P-universe/logo.svg"
+          alt="P-universe"
+          width={28}
+          height={28}
+          className="shrink-0 rounded-md"
+        />
         <div className="flex items-center gap-2">
           <Tabs
             variant="pill"
