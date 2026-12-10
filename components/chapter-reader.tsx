@@ -50,6 +50,10 @@ export function ChapterReader({ slug }: { slug: string }) {
                 <h2 key={i} className="mt-8 text-4xl font-semibold">
                   {block.text}
                 </h2>
+              ) : block.kind === "h3" ? (
+                <h3 key={i} className="mt-6 text-2xl font-semibold">
+                  {block.text}
+                </h3>
               ) : block.kind === "img" ? (
                 <figure
                   key={i}

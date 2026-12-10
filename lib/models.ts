@@ -2,6 +2,7 @@ export type Lang = "my" | "en";
 
 import { DAY_1_AVA_BLOCKS } from "./chapters/day-1-ava";
 import { DAY_2_KRIS_BLOCKS } from "./chapters/day-2-kris";
+import { DAY_3_KHIN_BLOCKS } from "./chapters/day-3-khin";
 
 export interface Localized {
   my: string;
@@ -93,7 +94,7 @@ export const MODELS: Model[] = [
 
 /** Published chapters — JJ confirms a chapter first, then it is added here. */
 export interface ChapterBlock {
-  kind: "h2" | "p" | "img";
+  kind: "h2" | "h3" | "p" | "img";
   /** Heading/paragraph text, or the image caption for "img". */
   text?: string;
   /** Public path of the photo for an "img" block, with its dimensions. */
@@ -121,5 +122,11 @@ export const CHAPTERS: Chapter[] = [
     title: "နေ့ ၂ — ဆုနန္ဒာပြည့်",
     modelId: "kris",
     blocks: DAY_2_KRIS_BLOCKS,
+  },
+  {
+    slug: "day-3-khin",
+    title: "နေ့ ၃ — လောလ",
+    modelId: "khin",
+    blocks: DAY_3_KHIN_BLOCKS,
   },
 ];
