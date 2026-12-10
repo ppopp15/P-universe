@@ -121,7 +121,7 @@ export default function ModelsPage() {
   const profileContent = (
     <div className="flex gap-6 p-6">
       <div className="w-72 shrink-0">
-        <h2 className="mb-4 text-lg font-semibold">
+        <h2 className="mb-4 text-3xl font-semibold">
           {t(lang, "modelLists")}
         </h2>
         <div className="grid grid-cols-2 gap-3">
@@ -134,7 +134,7 @@ export default function ModelsPage() {
               selected={model.id === selected.id}
             >
               <CardContent className="flex flex-col items-center gap-2 py-3">
-                <Avatar name={model.name} size="lg" />
+                <Avatar name={model.name} src={model.avatar} size="lg" />
                 <span
                   className={
                     model.id === selected.id
@@ -163,7 +163,7 @@ export default function ModelsPage() {
 
       <Card variant="muted" className="min-w-0 flex-1 self-start sticky top-6">
         <CardHeader>
-          <CardTitle as="h3">{t(lang, "modelProfileDetails")}</CardTitle>
+          <CardTitle as="h3" className="text-3xl">{t(lang, "modelProfileDetails")}</CardTitle>
           <CardDescription>
             {selected.name} · {selected.role[lang]} · {t(lang, "age")}{" "}
             {selected.age}
