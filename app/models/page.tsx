@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Avatar } from "@/components/motion/avatar-group";
@@ -12,14 +13,24 @@ import {
   CardTitle,
 } from "@/components/motion/card";
 import { Input } from "@/components/motion/input";
-import {
-  MorphingTabs,
-  type MorphingTabsItem,
-} from "@/components/motion/morphing-tabs";
-import { Table, type TableColumn } from "@/components/motion/table";
+import { Tabs, TabsList, TabsTrigger } from "@/components/motion/tabs";
+import type { TableColumn, TableProps } from "@/components/motion/table";
 import { SiteNav } from "@/components/site-nav";
 import { t } from "@/lib/dict";
 import { MODELS, type Lang, type Model } from "@/lib/models";
+
+// The comparison table is heavy; load its code only when its tab is opened.
+const ComparisonTable = dynamic(
+  () => import("@/components/motion/table").then((m) => m.Table),
+  {
+    loading: () => (
+      <div className="flex h-40 items-center justify-center text-sm text-muted-foreground">
+        ...
+      </div>
+    ),
+  },
+  // dynamic() erases the table's generic; pin it to this page's row type.
+) as React.ComponentType<TableProps<TableRow>>;
 
 type TraitRow = [string, string];
 
@@ -48,7 +59,7 @@ export default function ModelsPage() {
   const [lang, setLang] = useState<Lang>("my");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState("ava");
-  const [tab, setTab] = useState<string | null>("profile");
+  const [tab, setTab] = useState("profile");
 
   const visibleModels = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -175,32 +186,6 @@ export default function ModelsPage() {
     </div>
   );
 
-  const items: MorphingTabsItem[] = [
-    {
-      id: "profile",
-      label: t(lang, "modelProfile"),
-      content: profileContent,
-    },
-    {
-      id: "table",
-      label: t(lang, "comparisonTable"),
-      content: (
-        <div className="p-6">
-          <Table
-            data={rows}
-            columns={columns}
-            resizable
-            reorderable
-            defaultSort={{ key: "name", direction: "asc" }}
-            height={560}
-            rowHeight={52}
-            className="rounded-2xl"
-          />
-        </div>
-      ),
-    },
-  ];
-
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6">
       <SiteNav active="models" lang={lang} onLangChange={setLang} />
@@ -212,21 +197,35 @@ export default function ModelsPage() {
         onChange={setQuery}
       />
 
-      <MorphingTabs
-        items={items}
-        value={tab}
-        onValueChange={setTab}
-        ariaLabel={t(lang, "models")}
-        className="w-full"
-        classNames={{
-          content: "bg-card text-card-foreground",
-          // The active tab surface is near-white by default; the theme
-          // accent is cyan and JJ does not like it. Use indigo
-          // (blue/purple, per the site spec) so the pill is blue and the
-          // dark label on it stays readable.
-          activeTab: "text-indigo-400",
-        }}
-      />
+      <Tabs variant="pill" value={tab} onValueChange={setTab}>
+        <TabsList>
+          <TabsTrigger value="profile">
+            {t(lang, "modelProfile")}
+          </TabsTrigger>
+          <TabsTrigger value="table">
+            {t(lang, "comparisonTable")}
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+
+      <div className="rounded-[2rem] bg-card">
+        {tab === "profile" ? (
+          profileContent
+        ) : (
+          <div className="p-6">
+            <ComparisonTable
+              data={rows}
+              columns={columns}
+              resizable
+              reorderable
+              defaultSort={{ key: "name", direction: "asc" }}
+              height={560}
+              rowHeight={52}
+              className="rounded-2xl"
+            />
+          </div>
+        )}
+      </div>
     </main>
   );
 }
