@@ -38,7 +38,7 @@ export function ChapterReader({ slug }: { slug: string }) {
           <div className="flex flex-col gap-6 px-6 pb-6">
             {chapter.blocks.map((block, i) =>
               block.kind === "h2" ? (
-                <h2 key={i} className="text-4xl font-semibold">
+                <h2 key={i} className="mt-8 text-4xl font-semibold">
                   {block.text}
                 </h2>
               ) : block.kind === "img" ? (
@@ -47,10 +47,10 @@ export function ChapterReader({ slug }: { slug: string }) {
                   className="flex flex-col items-center gap-2"
                 >
                   <Image
-                    src={chapter.image}
+                    src={block.image ?? ""}
                     alt={block.text ?? chapter.title}
-                    width={768}
-                    height={1024}
+                    width={block.width ?? 768}
+                    height={block.height ?? 1024}
                     className="w-full max-w-md rounded-2xl"
                   />
                   {block.text ? (

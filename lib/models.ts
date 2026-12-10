@@ -1,6 +1,7 @@
 export type Lang = "my" | "en";
 
 import { DAY_1_AVA_BLOCKS } from "./chapters/day-1-ava";
+import { DAY_2_KRIS_BLOCKS } from "./chapters/day-2-kris";
 
 export interface Localized {
   my: string;
@@ -95,14 +96,16 @@ export interface ChapterBlock {
   kind: "h2" | "p" | "img";
   /** Heading/paragraph text, or the image caption for "img". */
   text?: string;
+  /** Public path of the photo for an "img" block, with its dimensions. */
+  image?: string;
+  width?: number;
+  height?: number;
 }
 
 export interface Chapter {
   slug: string;
   title: string;
   modelId: string;
-  /** Public path of the chapter's photo, e.g. "/P-universe/chapters/day-1-ava.webp". */
-  image: string;
   blocks: ChapterBlock[];
 }
 
@@ -111,7 +114,12 @@ export const CHAPTERS: Chapter[] = [
     slug: "day-1-ava",
     title: "နေ့ ၁ — နန်းထက်",
     modelId: "ava",
-    image: "/P-universe/chapters/day-1-ava.webp",
     blocks: DAY_1_AVA_BLOCKS,
+  },
+  {
+    slug: "day-2-kris",
+    title: "နေ့ ၂ — ဆုနန္ဒာပြည့်",
+    modelId: "kris",
+    blocks: DAY_2_KRIS_BLOCKS,
   },
 ];
