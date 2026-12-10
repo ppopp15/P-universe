@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { Card } from "@/components/motion/card";
 import {
   Select,
@@ -29,6 +30,13 @@ export function SiteNav({
 }) {
   const router = useRouter();
 
+  // Prefetch both pages on mount so tapping the nav feels instant instead
+  // of downloading the other page's code on click.
+  useEffect(() => {
+    router.prefetch("/");
+    router.prefetch("/models/");
+  }, [router]);
+
   return (
     <Card variant="muted" className="rounded-full">
       <div className="flex items-center justify-between gap-2 px-4 py-2">
@@ -44,7 +52,7 @@ export function SiteNav({
             variant="pill"
             value={active}
             onValueChange={(v) =>
-              router.push(v === "home" ? "/" : "/models")
+              router.push(v === "home" ? "/" : "/models/")
             }
           >
             <TabsList>
