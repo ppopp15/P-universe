@@ -13,7 +13,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="my" className="dark">
-      <body>{children}</body>
+      <body className="bg-background text-foreground min-h-screen">{children}</body>
     </html>
   );
 }
