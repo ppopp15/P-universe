@@ -1,0 +1,30 @@
+name: Unpack site
+on:
+  push:
+    paths:
+      - .github/workflows/unpack.yml
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract site zip from parts
+        run: |
+          cat site.zip.b64.part1 site.zip.b64.part2 | base64 -d > /tmp/site.zip
+          unzip -o /tmp/site.zip -d .
+          rm -f /tmp/site.zip
+          rm -f .github/workflows/deploy.yml
+          git rm -q site.zip.b64.part1 site.zip.b64.part2
+          git status --short | head -60
+      - name: Commit extracted files
+        run: |
+          git config user.name "Muse"
+          git config user.email "muse@local"
+          git add -A
+          git diff --cached --quiet || git commit -m "P-universe: initial site — remaining files"
+          git push
+          git log --oneline -3
