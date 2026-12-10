@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Card } from "@/components/motion/card";
@@ -40,13 +41,15 @@ export function SiteNav({
   return (
     <Card variant="muted" className="sticky top-0 z-50 rounded-full py-1">
       <div className="flex items-center justify-between gap-2 px-4 py-1">
-        <Image
-          src="/P-universe/logo.svg"
-          alt="P-universe"
-          width={40}
-          height={40}
-          className="shrink-0 rounded-md"
-        />
+        <Link href="/" aria-label={t(lang, "home")} className="shrink-0">
+          <Image
+            src="/P-universe/logo.svg"
+            alt="P-universe"
+            width={40}
+            height={40}
+            className="shrink-0 rounded-md"
+          />
+        </Link>
         <div className="flex items-center gap-2">
           <Tabs
             variant="pill"
