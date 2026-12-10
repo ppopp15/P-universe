@@ -1,5 +1,7 @@
 export type Lang = "my" | "en";
 
+import { DAY_1_AVA_BLOCKS } from "./chapters/day-1-ava";
+
 export interface Localized {
   my: string;
   en: string;
@@ -88,11 +90,28 @@ export const MODELS: Model[] = [
   { id: "shwe", name: "ရွှေရောင်နီ", age: 26, role: { my: "အရက်ဆိုင် ပိုင်ရှင်", en: "Liquor shop owner" }, breasts: BREASTS_VERY_BIG, butt: BUTT_VERY_BIG, armpitHair: YES, pubicHair: PUBIC_LONG, pussySize: PUSSY_BIG, labia: LABIA_BIG, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
 ];
 
-/** Published chapters — EMPTY on purpose. JJ confirms chapters first, then they are added here. */
+/** Published chapters — JJ confirms a chapter first, then it is added here. */
+export interface ChapterBlock {
+  kind: "h2" | "p" | "img";
+  /** Heading/paragraph text, or the image caption for "img". */
+  text?: string;
+}
+
 export interface Chapter {
   slug: string;
   title: string;
   modelId: string;
+  /** Public path of the chapter's photo, e.g. "/P-universe/chapters/day-1-ava.webp". */
+  image: string;
+  blocks: ChapterBlock[];
 }
 
-export const CHAPTERS: Chapter[] = [];
+export const CHAPTERS: Chapter[] = [
+  {
+    slug: "day-1-ava",
+    title: "နေ့ ၁ — နန်းထက်",
+    modelId: "ava",
+    image: "/P-universe/chapters/day-1-ava.webp",
+    blocks: DAY_1_AVA_BLOCKS,
+  },
+];

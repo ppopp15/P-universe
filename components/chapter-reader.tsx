@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import {
   Card,
@@ -7,14 +8,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/motion/card";
-import { Pagination } from "@/components/motion/pagination";
 import { SiteNav } from "@/components/site-nav";
 import { t } from "@/lib/dict";
 import { CHAPTERS, type Lang } from "@/lib/models";
 
 export function ChapterReader({ slug }: { slug: string }) {
   const [lang, setLang] = useState<Lang>("my");
-  const [page, setPage] = useState(1);
 
   const chapter = CHAPTERS.find((item) => item.slug === slug);
 
@@ -22,30 +21,56 @@ export function ChapterReader({ slug }: { slug: string }) {
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6">
       <SiteNav active="home" lang={lang} onLangChange={setLang} />
 
-      <Card variant="muted">
-        <CardHeader>
-          <CardTitle>
-            {chapter ? chapter.title : t(lang, "chapterNotFound")}
-          </CardTitle>
-          <CardDescription>{t(lang, "chapterNotFoundDesc")}</CardDescription>
-        </CardHeader>
-      </Card>
-
-      <div className="flex justify-center">
-        <Pagination
-          totalPages={1}
-          page={page}
-          onPageChange={setPage}
-          labels={{
-            label: t(lang, "page"),
-            previous: t(lang, "previous"),
-            next: t(lang, "next"),
-            back: t(lang, "back"),
-            forward: t(lang, "forward"),
-            page: t(lang, "page"),
-          }}
-        />
-      </div>
+      {!chapter ? (
+        <Card variant="muted">
+          <CardHeader>
+            <CardTitle>{t(lang, "chapterNotFound")}</CardTitle>
+            <CardDescription>
+              {t(lang, "chapterNotFoundDesc")}
+            </CardDescription>
+          </CardHeader>
+        </Card>
+      ) : (
+        <Card variant="muted">
+          <CardHeader>
+            <CardTitle>{chapter.title}</CardTitle>
+          </CardHeader>
+          <div className="flex flex-col gap-6 px-6 pb-6">
+            {chapter.blocks.map((block, i) =>
+              block.kind === "h2" ? (
+                <h2 key={i} className="text-lg font-semibold">
+                  {block.text}
+                </h2>
+              ) : block.kind === "img" ? (
+                <figure
+                  key={i}
+                  className="flex flex-col items-center gap-2"
+                >
+                  <Image
+                    src={chapter.image}
+                    alt={block.text ?? chapter.title}
+                    width={768}
+                    height={1024}
+                    className="w-full max-w-md rounded-2xl"
+                  />
+                  {block.text ? (
+                    <figcaption className="text-center text-sm text-muted-foreground">
+                      {block.text}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              ) : (
+                <p
+                  key={i}
+                  className="whitespace-pre-line leading-relaxed"
+                >
+                  {block.text}
+                </p>
+              ),
+            )}
+          </div>
+        </Card>
+      )}
     </main>
   );
 }
