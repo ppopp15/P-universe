@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "P-universe",
+  description: "P-universe — published chapters and models",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="my" className="dark">
+      <body>{children}</body>
+    </html>
+  );
+}
