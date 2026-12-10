@@ -150,7 +150,7 @@ export default function ModelsPage() {
         ) : null}
       </div>
 
-      <Card variant="muted" className="min-w-0 flex-1">
+      <Card variant="muted" className="min-w-0 flex-1 self-start sticky top-6">
         <CardHeader>
           <CardTitle as="h3">{t(lang, "modelProfileDetails")}</CardTitle>
           <CardDescription>
@@ -220,10 +220,11 @@ export default function ModelsPage() {
         className="w-full"
         classNames={{
           content: "bg-card text-card-foreground",
-          // The active tab surface is near-white by default; use the theme
-          // accent so the pill is dark-theme blue and the dark label on it
-          // stays readable.
-          activeTab: "text-accent",
+          // The active tab surface is near-white by default; the theme
+          // accent is cyan and JJ does not like it. Use indigo
+          // (blue/purple, per the site spec) so the pill is blue and the
+          // dark label on it stays readable.
+          activeTab: "text-indigo-400",
         }}
       />
     </main>
