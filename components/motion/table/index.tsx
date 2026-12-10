@@ -5,6 +5,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Checkbox } from "@/components/motion/checkbox";
+import { useDragScroll } from "@/lib/hooks/use-drag-scroll";
 import { useMessages } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { EditableCell } from "./editable-cell";
@@ -107,6 +108,10 @@ export function Table<T>({
   const t = useMessages("table", tableMessages, labels);
   const reduce = useReducedMotion();
   const scrollRef = useRef<HTMLDivElement>(null);
+  // Mouse drag scrolls the table sideways (scrollbars are hidden); touch
+  // keeps native swipe. Resize/reorder handles stop propagation, so their
+  // drags never reach this handler.
+  const dragScroll = useDragScroll<HTMLDivElement>();
   const thRefs: HeaderCellRefs = useRef<
     Record<string, HTMLTableCellElement | null>
   >({});
@@ -273,8 +278,9 @@ export function Table<T>({
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="overflow-auto"
+        className="scrollbar-hide cursor-grab overflow-auto"
         style={{ height }}
+        {...dragScroll}
       >
         <table
           className={cn("border-collapse", sized ? "w-max" : undefined)}
