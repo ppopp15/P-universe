@@ -1,0 +1,98 @@
+export type Lang = "my" | "en";
+
+export interface Localized {
+  my: string;
+  en: string;
+}
+
+export interface Model {
+  id: string;
+  /** Burmese name only — English nicknames are memory aids only. */
+  name: string;
+  age: number;
+  role: Localized;
+  breasts: Localized;
+  butt: Localized;
+  armpitHair: Localized;
+  pubicHair: Localized;
+  pussySize: Localized;
+  labia: Localized;
+  nipples: Localized;
+  milk: Localized;
+  squirting: Localized;
+  kinky: Localized;
+  traditional: Localized;
+  cum: Localized;
+}
+
+const YES: Localized = { my: "ရှိ", en: "Yes" };
+const NO: Localized = { my: "မရှိ", en: "No" };
+const ALWAYS: Localized = { my: "အမြဲ", en: "Always" };
+const SOMETIMES: Localized = { my: "တစ်ခါတစ်ရံ", en: "Sometimes" };
+const BREASTS_BIG: Localized = { my: "ကြီး", en: "Big" };
+const BREASTS_MEDIUM: Localized = { my: "အလတ်", en: "Medium" };
+const BREASTS_SMALL: Localized = { my: "သေး", en: "Small" };
+const BREASTS_VERY_BIG: Localized = { my: "အရမ်းကြီး", en: "Very big" };
+const BUTT_BIG: Localized = { my: "ကြီး", en: "Big" };
+const BUTT_NOT_BIG: Localized = { my: "မကြီး", en: "Not big" };
+const BUTT_VERY_BIG: Localized = { my: "အရမ်းကြီး", en: "Very big" };
+const PUBIC_NONE: Localized = { my: "မရှိ", en: "None" };
+const PUBIC_NORMAL: Localized = { my: "ပုံမှန်", en: "Normal" };
+const PUBIC_THICK: Localized = { my: "ထူ", en: "Thick" };
+const PUBIC_LONG: Localized = { my: "ရှည်", en: "Long" };
+const PUSSY_TIGHT: Localized = { my: "ကျပ်", en: "Tight" };
+const PUSSY_WIDE: Localized = { my: "ကျယ်", en: "Wide" };
+const PUSSY_BIG: Localized = { my: "ကြီး", en: "Big" };
+const PUSSY_SMALL: Localized = { my: "သေး", en: "Small" };
+const PUSSY_NORMAL: Localized = { my: "ပုံမှန်", en: "Normal" };
+const LABIA_BIG: Localized = { my: "ကြီး", en: "Big" };
+const LABIA_NORMAL: Localized = { my: "ပုံမှန်", en: "Normal" };
+const NIPPLES_DARK: Localized = { my: "မည်း", en: "Dark" };
+const NIPPLES_NORMAL: Localized = { my: "ပုံမှန်", en: "Normal" };
+const KINKY_YES: Localized = { my: "ဟုတ်", en: "Yes" };
+const KINKY_NO: Localized = { my: "မဟုတ်", en: "No" };
+const TRAD_HIGH: Localized = { my: "အမြဲ", en: "Always" };
+const TRAD_MID: Localized = { my: "တစ်ခါတစ်ရံ", en: "Sometimes" };
+const TRAD_RARE: Localized = { my: "အလွန်ရှား", en: "Rarely" };
+
+export const MODELS: Model[] = [
+  { id: "ava", name: "နန်းထက်", age: 22, role: { my: "ဂျူနီယာ ဒီဇိုင်နာ", en: "Junior Designer" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_THICK, pussySize: PUSSY_TIGHT, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: ALWAYS, kinky: KINKY_NO, traditional: TRAD_MID, cum: SOMETIMES },
+  { id: "kris", name: "ဆုနန္ဒာပြည့်", age: 35, role: { my: "စီနီယာရဲ့ ဇနီး", en: "Senior's wife" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_THICK, pussySize: PUSSY_WIDE, labia: LABIA_BIG, nipples: NIPPLES_DARK, milk: YES, squirting: ALWAYS, kinky: KINKY_NO, traditional: TRAD_RARE, cum: ALWAYS },
+  { id: "nang", name: "နန်းနန်း", age: 25, role: { my: "အင်ဖလူယန်ဆာ", en: "Influencer" }, breasts: BREASTS_MEDIUM, butt: BUTT_BIG, armpitHair: NO, pubicHair: PUBIC_NONE, pussySize: PUSSY_TIGHT, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "khin", name: "လောလ", age: 33, role: { my: "သူငယ်ချင်း", en: "Friend" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_THICK, pussySize: PUSSY_WIDE, labia: LABIA_BIG, nipples: NIPPLES_DARK, milk: YES, squirting: SOMETIMES, kinky: KINKY_YES, traditional: TRAD_MID, cum: ALWAYS },
+  { id: "su-k", name: "ခင်စုစုခိုင်", age: 25, role: { my: "အတန်းဖော်", en: "Classmate" }, breasts: BREASTS_MEDIUM, butt: BUTT_BIG, armpitHair: NO, pubicHair: PUBIC_NORMAL, pussySize: PUSSY_TIGHT, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_HIGH, cum: SOMETIMES },
+  { id: "thit-k", name: "စုသစ္စာကျော်", age: 25, role: { my: "ဗီဒီယို အယ်ဒီတာရဲ့ ဇနီး", en: "Video Editor's wife" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_THICK, pussySize: PUSSY_TIGHT, labia: LABIA_BIG, nipples: NIPPLES_DARK, milk: YES, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "myat-ei", name: "မြတ်အိအိစံ", age: 25, role: { my: "အိမ်နီးချင်း", en: "Neighbour" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_THICK, pussySize: PUSSY_TIGHT, labia: LABIA_BIG, nipples: NIPPLES_DARK, milk: YES, squirting: SOMETIMES, kinky: KINKY_YES, traditional: TRAD_MID, cum: SOMETIMES },
+  { id: "youpan", name: "ခင်ယုပန်", age: 26, role: { my: "ပရောဂျက် ကိုဩဒိနိတ်တာ", en: "Project Coordinator" }, breasts: BREASTS_SMALL, butt: BUTT_NOT_BIG, armpitHair: YES, pubicHair: PUBIC_NORMAL, pussySize: PUSSY_TIGHT, labia: LABIA_BIG, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "phyo", name: "ဖြိုးသင်ဇာအောင်", age: 34, role: { my: "ဆော့ဖ်ဝဲ ဒီဗယ်လော့ပါ", en: "Software Developer" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_THICK, pussySize: PUSSY_TIGHT, labia: LABIA_BIG, nipples: NIPPLES_DARK, milk: NO, squirting: SOMETIMES, kinky: KINKY_YES, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "mya", name: "မြစံပါယ်", age: 30, role: { my: "ဆော့ဖ်ဝဲ ဒီဗယ်လော့ပါ", en: "Software Developer" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_NORMAL, pussySize: PUSSY_TIGHT, labia: LABIA_NORMAL, nipples: NIPPLES_DARK, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "myathi", name: "မြတ်သီရိခိုင်", age: 25, role: { my: "ပရောဂျက် မန်နေဂျာ", en: "Project Manager" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_THICK, pussySize: PUSSY_TIGHT, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_MID, cum: SOMETIMES },
+  { id: "pauk", name: "ပေါက်ပေါက်", age: 18, role: { my: "ကျောင်းသူ", en: "Student" }, breasts: BREASTS_SMALL, butt: BUTT_NOT_BIG, armpitHair: NO, pubicHair: PUBIC_NONE, pussySize: PUSSY_TIGHT, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "summer", name: "Summerထား", age: 26, role: { my: "အီလပ်စထရေတာ", en: "Illustrator" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_NORMAL, pussySize: PUSSY_TIGHT, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: ALWAYS },
+  { id: "kima", name: "ခိမ", age: 30, role: { my: "ဂရပ်ဖစ် ဒီဇိုင်နာ", en: "Graphic Designer" }, breasts: BREASTS_MEDIUM, butt: BUTT_BIG, armpitHair: NO, pubicHair: PUBIC_NORMAL, pussySize: PUSSY_TIGHT, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: ALWAYS, kinky: KINKY_NO, traditional: TRAD_MID, cum: ALWAYS },
+  { id: "theinm", name: "သိမ်မွေ့", age: 30, role: { my: "မန်နေဂျာ", en: "Manager" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_NORMAL, pussySize: PUSSY_WIDE, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "eitone", name: "အိတုံ", age: 28, role: { my: "ဆော့ဖ်ဝဲ ဒီဗယ်လော့ပါ", en: "Software Developer" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_NORMAL, pussySize: PUSSY_TIGHT, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: ALWAYS, kinky: KINKY_NO, traditional: TRAD_MID, cum: ALWAYS },
+  { id: "theinttz", name: "သိန်းသန့်သန့်ဇင်", age: 25, role: { my: "HR", en: "HR" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_NORMAL, pussySize: PUSSY_WIDE, labia: LABIA_BIG, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_YES, traditional: TRAD_HIGH, cum: SOMETIMES },
+  { id: "kmz", name: "ခင်မေဇင်", age: 26, role: { my: "အမှုဆောင်", en: "Executive" }, breasts: BREASTS_SMALL, butt: BUTT_NOT_BIG, armpitHair: YES, pubicHair: PUBIC_NORMAL, pussySize: PUSSY_TIGHT, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "htet", name: "ထက်ထက်", age: 30, role: { my: "ဒီဇိုင်နာ", en: "Designer" }, breasts: BREASTS_SMALL, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_NONE, pussySize: PUSSY_TIGHT, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_YES, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "jam", name: "ဂျိမ်းစ်", age: 22, role: { my: "ဘားမှာ တွေ့တာ", en: "Met at a bar" }, breasts: BREASTS_MEDIUM, butt: BUTT_BIG, armpitHair: NO, pubicHair: PUBIC_NORMAL, pussySize: PUSSY_TIGHT, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "amp", name: "အေးမြတ်ဖြိုး", age: 28, role: { my: "အစားအသောက် ဘလော့ဂါ", en: "Food blogger" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: NO, pubicHair: PUBIC_LONG, pussySize: PUSSY_NORMAL, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "mathant", name: "မသန့်", age: 34, role: { my: "ရွှေဆိုင် ပိုင်ရှင်", en: "Gold shop owner" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_LONG, pussySize: PUSSY_NORMAL, labia: LABIA_BIG, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_HIGH, cum: ALWAYS },
+  { id: "norah", name: "နိုရာ", age: 33, role: { my: "ဂျင်မှာ တွေ့တာ", en: "Met at a gym" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: NO, pubicHair: PUBIC_NORMAL, pussySize: PUSSY_NORMAL, labia: LABIA_NORMAL, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "eueu", name: "ရွှေစင်ဥ", age: 33, role: { my: "ဘဏ်", en: "Bank" }, breasts: BREASTS_MEDIUM, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_LONG, pussySize: PUSSY_NORMAL, labia: LABIA_BIG, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "httt", name: "ထက်ထက်သန္ဒာသူ", age: 33, role: { my: "ဘဏ်", en: "Bank" }, breasts: BREASTS_MEDIUM, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_LONG, pussySize: PUSSY_BIG, labia: LABIA_BIG, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_HIGH, cum: SOMETIMES },
+  { id: "nini", name: "နီနီဦး", age: 40, role: { my: "ဘော့စ်ရဲ့ ဇနီး", en: "Boss's wife" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_LONG, pussySize: PUSSY_BIG, labia: LABIA_BIG, nipples: NIPPLES_DARK, milk: YES, squirting: ALWAYS, kinky: KINKY_YES, traditional: TRAD_HIGH, cum: ALWAYS },
+  { id: "thpo", name: "သဲပို", age: 35, role: { my: "မားကတ်တင်း မန်နေဂျာရဲ့ ဇနီး", en: "Marketing manager's wife" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_LONG, pussySize: PUSSY_BIG, labia: LABIA_BIG, nipples: NIPPLES_NORMAL, milk: NO, squirting: ALWAYS, kinky: KINKY_YES, traditional: TRAD_HIGH, cum: SOMETIMES },
+  { id: "pep", name: "အိချောစု", age: 33, role: { my: "သူငယ်ချင်းရဲ့ ဇနီး", en: "Friend's wife" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: YES, pubicHair: PUBIC_LONG, pussySize: PUSSY_BIG, labia: LABIA_BIG, nipples: NIPPLES_NORMAL, milk: NO, squirting: ALWAYS, kinky: KINKY_YES, traditional: TRAD_RARE, cum: ALWAYS },
+  { id: "hsan", name: "ဆောင်းနှင်းစက်", age: 26, role: { my: "ဂိမ်းဆိုင်", en: "Game shop" }, breasts: BREASTS_BIG, butt: BUTT_BIG, armpitHair: NO, pubicHair: PUBIC_LONG, pussySize: PUSSY_SMALL, labia: LABIA_BIG, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+  { id: "shwe", name: "ရွှေရောင်နီ", age: 26, role: { my: "အရက်ဆိုင် ပိုင်ရှင်", en: "Liquor shop owner" }, breasts: BREASTS_VERY_BIG, butt: BUTT_VERY_BIG, armpitHair: YES, pubicHair: PUBIC_LONG, pussySize: PUSSY_BIG, labia: LABIA_BIG, nipples: NIPPLES_NORMAL, milk: NO, squirting: SOMETIMES, kinky: KINKY_NO, traditional: TRAD_RARE, cum: SOMETIMES },
+];
+
+/** Published chapters — EMPTY on purpose. JJ confirms chapters first, then they are added here. */
+export interface Chapter {
+  slug: string;
+  title: string;
+  modelId: string;
+}
+
+export const CHAPTERS: Chapter[] = [];
