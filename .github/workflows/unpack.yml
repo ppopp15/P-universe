@@ -1,0 +1,22 @@
+name: unpack
+on:
+  push:
+    paths: ["site-update.b64"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack site update
+        run: |
+          base64 -d site-update.b64 > site-update.zip
+          unzip -o site-update.zip
+          rm site-update.b64 site-update.zip .github/workflows/unpack.yml
+          git config user.name "ppopp15"
+          git config user.email "ppopplay@gmail.com"
+          git add -A
+          git commit -m "P-universe: chapters 3+5 rewrites, chapter 6 phyo"
+          git push
