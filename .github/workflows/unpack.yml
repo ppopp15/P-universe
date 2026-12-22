@@ -1,0 +1,18 @@
+name: Unpack site update
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d site-update.b64 > site.zip
+          unzip -o site.zip
+          rm site.zip site-update.b64 .github/workflows/unpack.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Unpack site update"
+          git push
