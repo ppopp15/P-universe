@@ -7,6 +7,7 @@ import { DAY_4_PAUK_BLOCKS } from "./chapters/day-4-pauk";
 import { DAY_5_EITONE_BLOCKS } from "./chapters/day-5-eitone";
 import { DAY_6_PHYO_BLOCKS } from "./chapters/day-6-phyo";
 import { DAY_8_NORAH_BLOCKS } from "./chapters/day-8-norah";
+import { DAY_9_MYATHI_BLOCKS } from "./chapters/day-9-myathi";
 
 export interface Localized {
   my: string;
@@ -158,5 +159,11 @@ export const CHAPTERS: Chapter[] = [
     title: "နေ့ ၈ — နိုရာ",
     modelId: "norah",
     blocks: DAY_8_NORAH_BLOCKS,
+  },
+  {
+    slug: "day-9-myathi",
+    title: "နေ့ ၉ — မြတ်သီရိခိုင်",
+    modelId: "myathi",
+    blocks: DAY_9_MYATHI_BLOCKS,
   },
 ];
