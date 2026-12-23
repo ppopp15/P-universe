@@ -1,6 +1,6 @@
 name: Unpack site update
 on:
-  workflow_dispatch
+  workflow_dispatch:
   push:
     paths:
       - site-update.b64
