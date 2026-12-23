@@ -46,7 +46,9 @@ export function ChapterReader({ slug }: { slug: string }) {
           </CardHeader>
           <div className="flex flex-col gap-6 px-6 pb-6">
             {chapter.blocks.map((block, i) =>
-              block.kind === "h2" ? (
+              block.kind === "hr" ? (
+                <hr key={i} className="my-4 border-border" />
+              ) : block.kind === "h2" ? (
                 <h2 key={i} className="mt-8 text-4xl font-semibold">
                   {block.text}
                 </h2>
@@ -75,7 +77,7 @@ export function ChapterReader({ slug }: { slug: string }) {
               ) : (
                 <p
                   key={i}
-                  className="whitespace-pre-line leading-relaxed"
+                  className="whitespace-pre-line text-lg leading-loose"
                 >
                   {block.text}
                 </p>

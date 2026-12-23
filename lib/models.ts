@@ -103,7 +103,7 @@ export const MODELS: Model[] = [
 
 /** Published chapters — JJ confirms a chapter first, then it is added here. */
 export interface ChapterBlock {
-  kind: "h2" | "h3" | "p" | "img";
+  kind: "h2" | "h3" | "p" | "img" | "hr";
   /** Heading/paragraph text, or the image caption for "img". */
   text?: string;
   /** Public path of the photo for an "img" block, with its dimensions. */
