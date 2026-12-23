@@ -8,6 +8,8 @@ import { DAY_5_EITONE_BLOCKS } from "./chapters/day-5-eitone";
 import { DAY_6_PHYO_BLOCKS } from "./chapters/day-6-phyo";
 import { DAY_8_NORAH_BLOCKS } from "./chapters/day-8-norah";
 import { DAY_9_MYATHI_BLOCKS } from "./chapters/day-9-myathi";
+import { DAY_10_KIMA_BLOCKS } from "./chapters/day-10-kima";
+import { DAY_11_YOUPAN_BLOCKS } from "./chapters/day-11-youpan";
 
 export interface Localized {
   my: string;
@@ -165,5 +167,17 @@ export const CHAPTERS: Chapter[] = [
     title: "နေ့ ၉ — မြတ်သီရိခိုင်",
     modelId: "myathi",
     blocks: DAY_9_MYATHI_BLOCKS,
+  },
+  {
+    slug: "day-10-kima",
+    title: "နေ့ ၁၀ — ခိမ",
+    modelId: "kima",
+    blocks: DAY_10_KIMA_BLOCKS,
+  },
+  {
+    slug: "day-11-youpan",
+    title: "နေ့ ၁၁ — ခင်ယုပန်",
+    modelId: "youpan",
+    blocks: DAY_11_YOUPAN_BLOCKS,
   },
 ];
