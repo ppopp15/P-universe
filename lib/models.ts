@@ -11,6 +11,7 @@ import { DAY_9_MYATHI_BLOCKS } from "./chapters/day-9-myathi";
 import { DAY_10_KIMA_BLOCKS } from "./chapters/day-10-kima";
 import { DAY_11_YOUPAN_BLOCKS } from "./chapters/day-11-youpan";
 import { DAY_12_SUMMER_BLOCKS } from "./chapters/day-12-summer";
+import { DAY_13_MATHANT_BLOCKS } from "./chapters/day-13-mathant";
 
 export interface Localized {
   my: string;
@@ -186,5 +187,11 @@ export const CHAPTERS: Chapter[] = [
     title: "နေ့ ၁၂ — Summerထား",
     modelId: "summer",
     blocks: DAY_12_SUMMER_BLOCKS,
+  },
+  {
+    slug: "day-13-mathant",
+    title: "နေ့ ၁၃ — မသန့်",
+    modelId: "mathant",
+    blocks: DAY_13_MATHANT_BLOCKS,
   },
 ];
